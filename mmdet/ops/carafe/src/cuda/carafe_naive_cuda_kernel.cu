@@ -1,5 +1,6 @@
+#include <algorithm>
 #include <ATen/ATen.h>
-#include <THC/THCAtomics.cuh>
+#include <ATen/cuda/Atomic.cuh>
 
 using namespace at;  // temporal fix for pytorch<=0.4.1 (see #9848)
 
@@ -12,7 +13,7 @@ using namespace at;  // temporal fix for pytorch<=0.4.1 (see #9848)
 inline int GET_BLOCKS(const int N) {
   int optimal_block_num = (N + THREADS_PER_BLOCK - 1) / THREADS_PER_BLOCK;
   int max_block_num = 65536;
-  return min(optimal_block_num, max_block_num);
+  return std::min(optimal_block_num, max_block_num);
 }
 
 __device__ inline int Loc2Index(const int n, const int c, const int h,
