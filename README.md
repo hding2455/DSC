@@ -14,7 +14,11 @@ This repo hosts the code for implementing the DSC algorithms for instance segmen
 - **Better improvement for huddled instances:** With shape guidance, DSC's improvement is more significant on images with more huddled instances.
 
 ## Installation
-This implementation is based on [mmdetection](https://github.com/open-mmlab/mmdetection)(v2.1.0). Please refer to [INSTALL.md](https://github.com/open-mmlab/mmdetection/blob/v2.1.0/docs/install.md) [GET_STARTED.md](https://github.com/open-mmlab/mmdetection/blob/v2.1.0/docs/install.md) for installation and dataset preparation. A list of installed packages information from anaconda is provided in conda_list.txt
+DSC is based on [MMDetection v2.1.0](https://github.com/open-mmlab/mmdetection/tree/v2.1.0). See its [installation guide](https://github.com/open-mmlab/mmdetection/blob/v2.1.0/docs/install.md) for background and dataset preparation.
+
+New installations require Python 3.11 or later for [Pillow 13](https://pillow.readthedocs.io/en/stable/releasenotes/13.0.0.html). Use a fresh environment with a [compatible PyTorch and torchvision pair](https://github.com/pytorch/vision#installation). DSC uses the original MMCV APIs. A CPU smoke test passed with Python 3.12, MMCV 0.6.2, NumPy 1.26.4 and Pillow 13.0.0. GPU builds may need changes to the [legacy THC code](mmdet/ops/nms/src/cuda/nms_kernel.cu).
+
+[`conda_list.txt`](conda_list.txt) records the original paper environment (Python 3.7.7, PyTorch 1.5.1 and Pillow 6.2.2). Keep that environment isolated and use only trusted data with it because the old Pillow release has known security vulnerabilities.
 
 ## Model Zoo
 We provide the following trained models on COCO
