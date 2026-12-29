@@ -35,8 +35,8 @@ class XMLDataset(CustomDataset):
             else:
                 img_path = osp.join(self.img_prefix, 'JPEGImages',
                                     '{}.jpg'.format(img_id))
-                img = Image.open(img_path)
-                width, height = img.size
+                with Image.open(img_path) as img:
+                    width, height = img.size
             data_infos.append(
                 dict(id=img_id, filename=filename, width=width, height=height))
 

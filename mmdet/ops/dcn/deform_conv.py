@@ -92,8 +92,9 @@ class DeformConvFunction(Function):
                     ctx.dilation[0], ctx.groups, ctx.deformable_groups, 1,
                     cur_im2col_step)
 
-        return (grad_input, grad_offset, grad_weight, None, None, None, None,
-                None)
+        # The caller may omit optional arguments such as im2col_step.
+        grads = (grad_input, grad_offset, grad_weight)
+        return grads + (None,) * (len(ctx.needs_input_grad) - len(grads))
 
     @staticmethod
     def _output_size(input, weight, padding, dilation, stride):

@@ -1,8 +1,7 @@
 matplotlib
 mmcv>=0.6.0
 numpy
-# need older pillow until torchvision is fixed
-Pillow<=6.2.2
+Pillow>=13.0.0
 six
 terminaltables
 torch>=1.3
